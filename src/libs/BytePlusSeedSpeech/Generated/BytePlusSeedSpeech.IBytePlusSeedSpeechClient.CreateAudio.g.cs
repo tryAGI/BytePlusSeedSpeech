@@ -25,6 +25,24 @@ namespace BytePlusSeedSpeech
         /// </summary>
         /// <param name="xApiRequestId"></param>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the declared base64 payload is decoded into incrementally, without materializing the response model or a payload array. Array payloads concatenate in document order; a missing or null payload writes nothing. If the call fails after some payload was decoded, the destination may already contain a partial payload.</param>
+        /// <returns>The number of payload bytes written to <paramref name="destination"/>.</returns>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::BytePlusSeedSpeech.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> CreateAudioWriteToAsync(
+
+            global::BytePlusSeedSpeech.CreateAudioRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            string? xApiRequestId = default,
+            global::BytePlusSeedSpeech.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Generate audio with Seed Audio 1.0.<br/>
+        /// Generates up to 120 seconds of audio from a natural-language prompt, optionally conditioned on as many as three audio references or one image reference. Reference audio can also be supplied by a TTS 2.0 or cloned speaker ID.
+        /// </summary>
+        /// <param name="xApiRequestId"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::BytePlusSeedSpeech.ApiException"></exception>
